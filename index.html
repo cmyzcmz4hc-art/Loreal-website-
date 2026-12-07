@@ -1,0 +1,1858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Oréal Groupe | The Business Behind Beauty</title>
+
+<style>
+
+:root {
+  --gold: #b99a60;
+  --cream: #f7f3ed;
+  --black: #141414;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: #222;
+  line-height: 1.8;
+}
+
+header {
+  background: var(--black);
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 30px;
+  letter-spacing: 6px;
+  font-weight: bold;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 13px;
+  margin: 8px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 650px;
+  background:
+    linear-gradient(#0006,#000a),
+    url("hero.jpg") center/cover;
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px,8vw,90px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  font-size: 18px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  padding: 14px 30px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background: #d6bd8d;
+}
+
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.label {
+  color: #94743e;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px,5vw,45px);
+  line-height: 1.2;
+  margin: 15px 0 25px;
+}
+
+h3 {
+  line-height: 1.4;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.photo {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+  background: #e5ddd0;
+}
+
+.portrait {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  object-position: center top;
+  background: #e5ddd0;
+}
+
+.banner {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.caption {
+  font-size: 12px;
+  color: #777;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.card {
+  background: white;
+  color: #222;
+  padding: 28px;
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.number {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-weight: bold;
+  color: #94743e;
+}
+
+.dark {
+  background: var(--black);
+  color: white;
+}
+
+.dark .label {
+  color: #d4b980;
+}
+
+.dark .caption {
+  color: #ccc;
+}
+
+.chart {
+  background: white;
+  color: #222;
+  padding: 30px;
+  margin: 30px 0;
+}
+
+.track {
+  height: 32px;
+  background: #eee;
+  margin-bottom: 20px;
+}
+
+.bar {
+  height: 100%;
+  background: var(--gold);
+  text-align: right;
+  padding-right: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.process div {
+  background: white;
+  color: #222;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+.step {
+  font-size: 30px;
+  color: #94743e;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  color: #222;
+}
+
+th,td {
+  padding: 14px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #222;
+  color: white;
+}
+
+.donut {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  margin: 30px auto;
+  background: conic-gradient(
+    #b99a60 0% 34.79%,
+    #303030 34.79% 54.95%,
+    #8b7965 54.95% 85.38%,
+    #d8c4a2 85.38% 91.97%,
+    #a2a2a2 91.97% 97.94%,
+    #73918b 97.94% 100%
+  );
+  display: grid;
+  place-items: center;
+}
+
+.donut-center {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.donut-center strong {
+  font-size: 32px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.wealth {
+  background: var(--black);
+  color: white;
+  padding: 25px;
+  margin: 25px 0;
+  border-left: 4px solid var(--gold);
+}
+
+.wealth-number {
+  font-family: Georgia, serif;
+  font-size: 43px;
+  color: #d4b980;
+}
+
+.leader {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.quote {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  border-left: 4px solid var(--gold);
+  padding-left: 25px;
+}
+
+.references a {
+  color: #80612e;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+@media(max-width:700px) {
+
+  .split,.cards,.process {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 20px;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .photo,.banner {
+    height: 280px;
+  }
+
+  .portrait,.leader {
+    height: 380px;
+  }
+
+  .number {
+    font-size: 34px;
+  }
+
+  th,td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">L'ORÉAL GROUPE</div>
+
+  <nav>
+    <a href="#about">Company</a>
+    <a href="#history">History</a>
+    <a href="#finance">Financials</a>
+    <a href="#ownership">Ownership</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#business">Business Model</a>
+    <a href="#global">Global Market</a>
+    <a href="#innovation">Innovation</a>
+    <a href="#sustainability">Sustainability</a>
+    <a href="#career">Careers</a>
+  </nav>
+
+</header>
+
+<!-- HOMEPAGE -->
+
+<div class="hero">
+
+  <p>FRENCH BUSINESS RESEARCH PROJECT</p>
+
+  <h1>The Business<br>Behind Beauty</h1>
+
+  <p>
+    Exploring the financial power,
+    ownership, scientific innovation
+    and international business strategy
+    of the world's leading beauty company.
+  </p>
+
+  <a class="button" href="#about">
+    Discover L'Oréal
+  </a>
+
+</div>
+
+<!-- COMPANY OVERVIEW -->
+
+<section id="about">
+
+  <p class="label">01 — Company Overview</p>
+
+  <h2>About L'Oréal Groupe</h2>
+
+  <div class="split">
+
+    <div>
+
+      <p>
+        L'Oréal is a French multinational
+        company founded in 1909 by
+        Eugène Schueller, a French chemist.
+        Its headquarters is located in
+        Clichy, near Paris, France.
+      </p>
+
+      <p>
+        It is the world's largest beauty
+        company, specializing in research,
+        development, manufacturing and
+        distribution of cosmetics and
+        personal care products.
+      </p>
+
+      <p>
+        L'Oréal combines science,
+        technology, creativity and
+        international business strategies
+        to meet the needs of consumers
+        around the world.
+      </p>
+
+    </div>
+
+    <div>
+
+      <img class="photo"
+        src="company.jpg"
+        alt="L'Oréal corporate headquarters">
+
+      <p class="caption">
+        L'Oréal corporate headquarters, France.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="number">1909</div>
+      Year founded
+    </div>
+
+    <div class="card">
+      <div class="number">150+</div>
+      Countries of operation
+    </div>
+
+    <div class="card">
+      <div class="number">95,000+</div>
+      Employees worldwide in 2025
+    </div>
+
+    <div class="card">
+      <div class="number">4</div>
+      Major business divisions
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMPANY HISTORY -->
+
+<section id="history">
+
+  <p class="label">02 — Corporate History</p>
+
+  <h2>From Chemistry to Global Business</h2>
+
+  <div class="split">
+
+    <div>
+
+      <img class="portrait"
+        src="founder.jpg"
+        alt="Eugène Schueller">
+
+      <p class="caption">
+        Eugène Schueller, founder of L'Oréal.
+      </p>
+
+    </div>
+
+    <div>
+
+      <h3>1909 — Foundation</h3>
+
+      <p>
+        Eugène Schueller established
+        the company after developing
+        innovative hair dyes using his
+        knowledge of chemistry.
+      </p>
+
+      <h3>1963 — Stock Market Listing</h3>
+
+      <p>
+        L'Oréal became publicly listed
+        on the Paris stock exchange.
+      </p>
+
+      <h3>2018 — Digital Transformation</h3>
+
+      <p>
+        L'Oréal acquired ModiFace to
+        strengthen its digital beauty
+        technology capabilities.
+      </p>
+
+      <h3>2025 — Global Growth</h3>
+
+      <p>
+        Annual revenue reached
+        approximately €44.05 billion.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINANCIAL PERFORMANCE -->
+
+<div class="dark">
+
+<section id="finance">
+
+  <p class="label">03 — Financial Performance</p>
+
+  <h2>The Financial Power of L'Oréal</h2>
+
+  <p>
+    L'Oréal generates billions of euros
+    annually through its international
+    business activities. The following
+    figures are based on the 2025
+    financial year.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="number">€44.05B</div>
+      Annual revenue
+    </div>
+
+    <div class="card">
+      <div class="number">€8.89B</div>
+      Operating profit
+    </div>
+
+    <div class="card">
+      <div class="number">20.2%</div>
+      Operating profit margin
+    </div>
+
+    <div class="card">
+      <div class="number">+4.0%</div>
+      Like-for-like sales growth
+    </div>
+
+    <div class="card">
+      <div class="number">€195.7B</div>
+      Market capitalization at the end of 2025
+    </div>
+
+    <div class="card">
+      <div class="number">€1.38B</div>
+      Research and innovation expenses
+    </div>
+
+  </div>
+
+  <div class="chart">
+
+    <h3>Annual Revenue Growth</h3>
+
+    <p>Revenue in billions of euros</p>
+
+    <strong>2021</strong>
+
+    <div class="track">
+      <div class="bar" style="width:71.76%">
+        €32.29B
+      </div>
+    </div>
+
+    <strong>2022</strong>
+
+    <div class="track">
+      <div class="bar" style="width:85.02%">
+        €38.26B
+      </div>
+    </div>
+
+    <strong>2023</strong>
+
+    <div class="track">
+      <div class="bar" style="width:91.51%">
+        €41.18B
+      </div>
+    </div>
+
+    <strong>2024</strong>
+
+    <div class="track">
+      <div class="bar" style="width:96.64%">
+        €43.49B
+      </div>
+    </div>
+
+    <strong>2025</strong>
+
+    <div class="track">
+      <div class="bar" style="width:97.89%">
+        €44.05B
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:#777">
+      Source: L'Oréal annual financial results.
+      Chart scale: €45 billion.
+    </p>
+
+  </div>
+
+  <h3>Where Does the Money Go?</h3>
+
+  <table>
+
+    <tr>
+      <th>Financial Category</th>
+      <th>2025 Amount</th>
+      <th>% of Sales</th>
+    </tr>
+
+    <tr>
+      <td>Total Revenue</td>
+      <td>€44.05B</td>
+      <td>100%</td>
+    </tr>
+
+    <tr>
+      <td>Cost of Sales</td>
+      <td>€11.31B</td>
+      <td>25.7%</td>
+    </tr>
+
+    <tr>
+      <td>Research and Innovation</td>
+      <td>€1.38B</td>
+      <td>3.1%</td>
+    </tr>
+
+    <tr>
+      <td>Advertising and Promotion</td>
+      <td>€14.18B</td>
+      <td>32.2%</td>
+    </tr>
+
+    <tr>
+      <td>Selling and Administration</td>
+      <td>€8.29B</td>
+      <td>18.8%</td>
+    </tr>
+
+    <tr>
+      <td><strong>Operating Profit</strong></td>
+      <td><strong>€8.89B</strong></td>
+      <td><strong>20.2%</strong></td>
+    </tr>
+
+  </table>
+
+  <p>
+    In 2025, approximately €20.20
+    of every €100 in sales became
+    operating profit. Advertising
+    and promotion represented the
+    largest operating expense category.
+  </p>
+
+  <p>
+    Reported sales increased by 1.3%,
+    while like-for-like sales increased
+    by 4.0%. Like-for-like growth
+    removes the effects of exchange
+    rate changes and changes in
+    business structure.
+  </p>
+
+</section>
+
+</div>
+
+<!-- OWNERSHIP -->
+
+<section id="ownership">
+
+  <p class="label">04 — Corporate Ownership</p>
+
+  <h2>Who Owns L'Oréal?</h2>
+
+  <p>
+    L'Oréal is a publicly traded
+    company listed on Euronext Paris
+    under the ticker symbol OR.
+    The company does not have a
+    single owner. Its shares are
+    held by families, institutions,
+    individual investors and employees.
+  </p>
+
+  <h3>Shareholding Structure</h3>
+
+  <p>As of December 31, 2025.</p>
+
+  <div class="split">
+
+    <div class="donut">
+
+      <div class="donut-center">
+        <strong>100%</strong>
+        Share Ownership
+      </div>
+
+    </div>
+
+    <div>
+
+      <table>
+
+        <tr>
+          <th>Shareholders</th>
+          <th>Ownership</th>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#b99a60"></span>
+            Bettencourt Meyers Family
+          </td>
+          <td>34.79%</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#303030"></span>
+            Nestlé
+          </td>
+          <td>20.16%</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#8b7965"></span>
+            International Institutions
+          </td>
+          <td>30.43%</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#d8c4a2"></span>
+            French Institutions
+          </td>
+          <td>6.59%</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#a2a2a2"></span>
+            Individual Investors
+          </td>
+          <td>5.97%</td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="dot"
+              style="background:#73918b"></span>
+            Employees
+          </td>
+          <td>2.06%</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <p class="caption">
+    Source: L'Oréal 2025 Universal
+    Registration Document.
+  </p>
+
+  <h2>The Family Behind L'Oréal</h2>
+
+  <div class="split">
+
+    <div>
+
+      <img class="portrait"
+        src="owner.jpg"
+        alt="Françoise Bettencourt Meyers">
+
+      <p class="caption">
+        Françoise Bettencourt Meyers,
+        granddaughter of L'Oréal's founder.
+      </p>
+
+    </div>
+
+    <div>
+
+      <h3>Françoise Bettencourt Meyers</h3>
+
+      <p>
+        Françoise Bettencourt Meyers
+        is a French billionaire,
+        businesswoman and granddaughter
+        of Eugène Schueller.
+      </p>
+
+      <p>
+        She inherited the family fortune
+        after her mother, Liliane
+        Bettencourt, died in 2017.
+      </p>
+
+      <div class="wealth">
+
+        <div class="wealth-number">
+          $105.4 Billion
+        </div>
+
+        Estimated family net worth
+
+        <p style="font-size:12px">
+          Forbes, December 6, 2026.
+          This estimate changes with
+          financial market prices.
+        </p>
+
+      </div>
+
+      <p>
+        Her family owns 34.79% of
+        L'Oréal's shares according to
+        the company's year-end 2025
+        ownership report.
+      </p>
+
+      <p>
+        She served on L'Oréal's board
+        from 1997 to 2025. Her family
+        remains the largest shareholder
+        group in the company.
+      </p>
+
+    </div>
+
+  </div>
+
+  <h3>How Does the Family Make Money?</h3>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Share Ownership</h3>
+
+      <p>
+        Much of the family's wealth
+        comes from its investment
+        in L'Oréal. When the share
+        price increases, the value
+        of its investment increases.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Dividend Income</h3>
+
+      <p>
+        L'Oréal distributes dividends
+        to shareholders. The family
+        receives dividend income
+        through its large shareholding.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="number">185.7M</div>
+
+      Shares held by the Bettencourt
+      Meyers family at the end of 2025.
+
+    </div>
+
+    <div class="card">
+
+      <div class="number">€7.20</div>
+
+      Dividend per share proposed
+      for the 2025 financial year.
+
+    </div>
+
+  </div>
+
+  <p>
+    Family wealth is different from
+    company revenue. Net worth
+    represents the estimated value
+    of assets minus liabilities,
+    while company revenue represents
+    income generated through sales.
+  </p>
+
+</section>
+
+<!-- COMPANY LEADERSHIP -->
+
+<section id="leadership">
+
+  <p class="label">05 — Corporate Leadership</p>
+
+  <h2>Who Manages L'Oréal?</h2>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <img class="leader"
+        src="ceo.jpg"
+        alt="Nicolas Hieronimus">
+
+      <h3>Nicolas Hieronimus</h3>
+
+      <strong>Chief Executive Officer</strong>
+
+      <p>
+        He became CEO in 2021.
+        His responsibilities include
+        managing business operations,
+        corporate strategy, international
+        expansion and financial performance.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <img class="leader"
+        src="chairman.jpg"
+        alt="Jean-Paul Agon">
+
+      <h3>Jean-Paul Agon</h3>
+
+      <strong>Chairman of the Board</strong>
+
+      <p>
+        He previously served as CEO.
+        As chairman, he oversees the
+        board of directors and helps
+        guide the company's long-term
+        strategic direction.
+      </p>
+
+    </div>
+
+  </div>
+
+  <p>
+    Shareholders own the company,
+    while executives manage its
+    daily operations. The board
+    provides oversight and helps
+    protect shareholders' interests.
+  </p>
+
+</section>
+
+<!-- BUSINESS MODEL -->
+
+<div class="dark">
+
+<section id="business">
+
+  <p class="label">06 — Business Model</p>
+
+  <h2>How Does L'Oréal Make Money?</h2>
+
+  <img class="banner"
+    src="factory.jpg"
+    alt="L'Oréal manufacturing facility">
+
+  <p class="caption">
+    Manufacturing and production operations.
+  </p>
+
+  <p>
+    L'Oréal earns revenue by developing,
+    manufacturing and selling beauty
+    and personal care products.
+  </p>
+
+  <p>
+    Its products are distributed
+    through supermarkets, department
+    stores, pharmacies, beauty salons,
+    e-commerce platforms and its own
+    retail channels.
+  </p>
+
+  <h3>Four Major Business Divisions</h3>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Consumer Products</h3>
+
+      <p>
+        Affordable beauty products
+        for everyday consumers.
+        Revenue is generated through
+        large sales volumes and
+        widespread distribution.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>L'Oréal Luxe</h3>
+
+      <p>
+        Premium skincare, cosmetics
+        and fragrances. Higher prices
+        and luxury positioning support
+        the division's business model.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Dermatological Beauty</h3>
+
+      <p>
+        Science-based skincare
+        products developed for
+        specific skin needs and
+        distributed through pharmacies
+        and other retail channels.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Professional Products</h3>
+
+      <p>
+        Specialized hair care
+        and professional beauty
+        products distributed through
+        salons and other channels.
+      </p>
+
+    </div>
+
+  </div>
+
+  <h3>How the Business Operates</h3>
+
+  <div class="process">
+
+    <div>
+
+      <span class="step">01</span>
+
+      <h3>Research</h3>
+
+      Develop new formulas and
+      scientific technologies.
+
+    </div>
+
+    <div>
+
+      <span class="step">02</span>
+
+      <h3>Production</h3>
+
+      Manufacture products in
+      large quantities.
+
+    </div>
+
+    <div>
+
+      <span class="step">03</span>
+
+      <h3>Distribution</h3>
+
+      Market and sell products
+      through global channels.
+
+    </div>
+
+    <div>
+
+      <span class="step">04</span>
+
+      <h3>Profit</h3>
+
+      Generate earnings and
+      reinvest in business growth.
+
+    </div>
+
+  </div>
+
+  <h3>Why Is This Business Model Successful?</h3>
+
+  <p>
+    L'Oréal serves customers with
+    different income levels and
+    preferences. Its diversified
+    portfolio reduces dependence
+    on a single product category
+    or consumer market.
+  </p>
+
+</section>
+
+</div>
+
+<!-- GLOBAL BUSINESS -->
+
+<section id="global">
+
+  <p class="label">07 — International Business</p>
+
+  <h2>A Global Business Network</h2>
+
+  <p>
+    L'Oréal operates in more than
+    150 countries. Its international
+    presence allows the company
+    to reach diverse consumers
+    and expand its business.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Europe</h3>
+
+      Established markets and the
+      company's historical origins.
+
+    </div>
+
+    <div class="card">
+
+      <h3>North America</h3>
+
+      A major market for beauty
+      and personal care products.
+
+    </div>
+
+    <div class="card">
+
+      <h3>North Asia</h3>
+
+      Diverse beauty preferences
+      and competitive digital markets.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Emerging Markets</h3>
+
+      Opportunities for expansion
+      and long-term business growth.
+
+    </div>
+
+  </div>
+
+  <h3>Global Marketing Strategy</h3>
+
+  <p>
+    L'Oréal adapts its products,
+    prices and marketing strategies
+    to different cultures, consumer
+    preferences and economic conditions.
+  </p>
+
+  <p>
+    This approach allows the company
+    to maintain an international
+    identity while responding to
+    local market needs.
+  </p>
+
+  <div class="card">
+
+    <div class="number">30%+</div>
+
+    E-commerce accounted for more
+    than 30% of sales in 2025,
+    demonstrating the importance
+    of digital distribution.
+
+  </div>
+
+</section>
+
+<!-- RESEARCH AND INNOVATION -->
+
+<section id="innovation">
+
+  <p class="label">08 — Science and Technology</p>
+
+  <h2>Innovation as a Competitive Advantage</h2>
+
+  <div class="split">
+
+    <div>
+
+      <img class="photo"
+        src="research.jpg"
+        alt="L'Oréal scientific research laboratory">
+
+      <p class="caption">
+        Research and development activities.
+      </p>
+
+    </div>
+
+    <div>
+
+      <p>
+        Research and innovation
+        are essential parts of
+        L'Oréal's corporate strategy.
+      </p>
+
+      <p>
+        The company invests in
+        chemistry, biotechnology,
+        artificial intelligence
+        and digital technology
+        to develop new products
+        and improve customer experiences.
+      </p>
+
+      <p>
+        These investments help
+        L'Oréal respond to changing
+        consumer needs and maintain
+        its competitive advantage.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="number">€1.38B</div>
+
+      Research and innovation
+      expenses in 2025.
+
+    </div>
+
+    <div class="card">
+
+      <div class="number">725</div>
+
+      Patents filed in 2025.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Artificial Intelligence</h3>
+
+      Personalized recommendations
+      and digital customer experiences.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Acquisitions</h3>
+
+      Purchasing businesses to
+      gain new technologies and
+      expand market opportunities.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMPETITORS -->
+
+<section>
+
+  <p class="label">09 — Competitive Environment</p>
+
+  <h2>Major Business Competitors</h2>
+
+  <table>
+
+    <tr>
+      <th>Company</th>
+      <th>Country</th>
+      <th>Main Business</th>
+    </tr>
+
+    <tr>
+      <td>Estée Lauder</td>
+      <td>USA</td>
+      <td>Premium Beauty</td>
+    </tr>
+
+    <tr>
+      <td>Shiseido</td>
+      <td>Japan</td>
+      <td>Cosmetics and Skincare</td>
+    </tr>
+
+    <tr>
+      <td>Unilever</td>
+      <td>UK</td>
+      <td>Consumer Goods</td>
+    </tr>
+
+    <tr>
+      <td>Procter &amp; Gamble</td>
+      <td>USA</td>
+      <td>Personal Care</td>
+    </tr>
+
+    <tr>
+      <td>Coty</td>
+      <td>USA</td>
+      <td>Beauty and Fragrance</td>
+    </tr>
+
+  </table>
+
+  <h3>Why Is L'Oréal Competitive?</h3>
+
+  <p>
+    L'Oréal competes through
+    scientific research, global
+    distribution, strong financial
+    resources, product diversification
+    and continuous innovation.
+  </p>
+
+  <h3>Business Challenges</h3>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Intense Competition</h3>
+
+      The company must continuously
+      develop products and strategies
+      to compete with other businesses.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Changing Consumer Preferences</h3>
+
+      Beauty trends and customer
+      expectations change rapidly.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Economic Uncertainty</h3>
+
+      Inflation, exchange rates
+      and economic conditions can
+      affect international sales.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Environmental Responsibility</h3>
+
+      The company must balance
+      profitability with environmental
+      and social responsibilities.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SUSTAINABILITY -->
+
+<div class="dark">
+
+<section id="sustainability">
+
+  <p class="label">10 — Corporate Responsibility</p>
+
+  <h2>Building a Sustainable Future</h2>
+
+  <p>
+    Through its sustainability
+    program, L'Oréal for the Future,
+    the company aims to reduce
+    the environmental impact of
+    its business activities.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Climate Action</h3>
+
+      Reducing greenhouse gas
+      emissions and increasing
+      renewable energy use.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Water Management</h3>
+
+      Improving water efficiency
+      in manufacturing operations.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Sustainable Packaging</h3>
+
+      Developing recyclable
+      and refillable packaging.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Responsible Sourcing</h3>
+
+      Improving the sustainability
+      of raw materials and ingredients.
+
+    </div>
+
+    <div class="card">
+
+      <div class="number">37%</div>
+
+      Reduction in virgin plastic
+      used for product packaging
+      compared with 2019, as
+      reported for 2025.
+
+    </div>
+
+    <div class="card">
+
+      <div class="number">67%</div>
+
+      Formula ingredients sourced
+      from nature or recycled
+      materials in 2025.
+
+    </div>
+
+  </div>
+
+  <p>
+    Sustainability can help
+    the company reduce environmental
+    risks, respond to consumer
+    expectations and support
+    long-term business development.
+  </p>
+
+</section>
+
+</div>
+
+<!-- PERSONAL PERSPECTIVE -->
+
+<section id="career">
+
+  <p class="label">11 — Personal Perspective</p>
+
+  <h2>Why I Admire L'Oréal</h2>
+
+  <p class="quote">
+    Behind beauty is a global business
+    built on science, creativity,
+    innovation and an understanding
+    of people.
+  </p>
+
+  <p>
+    I admire L'Oréal because of
+    its ability to combine scientific
+    innovation with successful
+    international business strategies.
+  </p>
+
+  <p>
+    What interests me most is not
+    only its beauty products but
+    also how the company manages
+    its global operations, understands
+    different consumers and maintains
+    strong financial performance.
+  </p>
+
+  <p>
+    Its development from a small
+    French business into a global
+    company demonstrates the importance
+    of innovation, effective management
+    and long-term business strategy.
+  </p>
+
+  <h2>Why I Want to Work for L'Oréal</h2>
+
+  <div class="split">
+
+    <div>
+
+      <img class="photo"
+        src="team.jpg"
+        alt="International corporate workplace">
+
+      <p class="caption">
+        International business and teamwork.
+      </p>
+
+    </div>
+
+    <div>
+
+      <p>
+        As an international student
+        from Myanmar studying in Japan,
+        I would like to work in a
+        multicultural environment
+        where I can communicate with
+        people from different countries.
+      </p>
+
+      <p>
+        I am interested in international
+        business, marketing and
+        consumer behavior.
+      </p>
+
+      <p>
+        Working for L'Oréal would
+        allow me to develop my
+        professional skills, understand
+        global markets and contribute
+        to international business growth.
+      </p>
+
+      <p>
+        I would also like to use
+        my creativity and international
+        perspective to help the company
+        understand customers from
+        different cultural backgrounds.
+      </p>
+
+    </div>
+
+  </div>
+
+  <h3>Potential Career Opportunities</h3>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>International Marketing</h3>
+
+      Understanding consumer behavior
+      and developing marketing strategies.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Business Development</h3>
+
+      Identifying opportunities for
+      business expansion and growth.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Finance</h3>
+
+      Analyzing business performance,
+      costs and financial strategies.
+
+    </div>
+
+    <div class="card">
+
+      <h3>Human Resources</h3>
+
+      Supporting employees and
+      developing international teams.
+
+    </div>
+
+  </div>
+
+  <a class="button"
+    href="https://careers.loreal.com/"
+    target="_blank" rel="noopener">
+
+    Explore Career Opportunities
+
+  </a>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section>
+
+  <p class="label">12 — Conclusion</p>
+
+  <h2>More Than a Beauty Company</h2>
+
+  <p>
+    L'Oréal is not simply a company
+    that sells cosmetics. It is a
+    multinational business that
+    combines scientific research,
+    manufacturing, financial management,
+    global marketing and technological
+    innovation.
+  </p>
+
+  <p>
+    Its strong financial performance,
+    diversified business model and
+    international presence demonstrate
+    how effective corporate strategies
+    can support long-term growth.
+  </p>
+
+  <p>
+    For these reasons, L'Oréal is
+    a company that I admire and
+    would be interested in working
+    for in the future.
+  </p>
+
+</section>
+
+<!-- REFERENCES -->
+
+<section class="references" id="references">
+
+  <p class="label">13 — Research Sources</p>
+
+  <h2>References</h2>
+
+  <p>
+
+    <a href="https://www.loreal.com/en/"
+      target="_blank" rel="noopener">
+
+      L'Oréal Groupe — Official Corporate Website
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://www.loreal-finance.com/eng/press-release/2025-annual-results"
+      target="_blank" rel="noopener">
+
+      L'Oréal Finance — 2025 Annual Results
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/9/"
+      target="_blank" rel="noopener">
+
+      L'Oréal — 2025 Shareholding Structure
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/396/"
+      target="_blank" rel="noopener">
+
+      L'Oréal — Ownership and Voting Rights
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://www.forbes.com/profile/francoise-bettencourt-meyers/"
+      target="_blank" rel="noopener">
+
+      Forbes — Françoise Bettencourt
+      Meyers and Family
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://www.loreal-finance.com/eng/"
+      target="_blank" rel="noopener">
+
+      L'Oréal Finance — Corporate Information
+
+    </a>
+
+  </p>
+
+  <p>
+
+    <a href="https://careers.loreal.com/"
+      target="_blank" rel="noopener">
+
+      L'Oréal — Official Careers Website
+
+    </a>
+
+  </p>
+
+  <h3>Photograph Credits</h3>
+
+  <p>
+    Add the original source links
+    and required attribution for
+    the photographs used on this website.
+  </p>
+
+  <p class="caption">
+    Financial information: 2025 financial year.
+    Ownership information: December 31, 2025.
+    Wealth estimate: December 6, 2026.
+  </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="logo">L'ORÉAL GROUPE</div>
+
+  <p>Create the beauty that moves the world.</p>
+
+  <p>French Businesses | University Research Project</p>
+
+  <small>
+    Unofficial educational website.
+    Not affiliated with L'Oréal Groupe.
+  </small>
+
+</footer>
+
+</body>
+</html>
